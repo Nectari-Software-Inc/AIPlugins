@@ -8,12 +8,10 @@ You need the HTTPS application address of a Nectari site with MCP enabled and a 
 
 ## Install from GitHub
 
-Replace `YOUR-ORG/YOUR-REPO` with the public GitHub repository name when it is available.
-
 ### Codex
 
 ```sh
-codex plugin marketplace add YOUR-ORG/YOUR-REPO
+codex plugin marketplace add Nectari-Software-Inc/AIPlugins
 codex plugin add nectari-analytics@nectari
 ```
 
@@ -22,13 +20,13 @@ codex plugin add nectari-analytics@nectari
 In Claude Code 2.1.292 or later, you can add the marketplace and install the plugin with one shell command. [Claude Code installation guide](https://code.claude.com/docs/en/plugins/install#add-and-install-from-your-shell)
 
 ```sh
-claude plugin install nectari-analytics --marketplace YOUR-ORG/YOUR-REPO
+claude plugin install nectari-analytics --marketplace Nectari-Software-Inc/AIPlugins
 ```
 
 If your Claude Code CLI supports plugins but lacks the `--marketplace` install option, run these commands separately.
 
 ```sh
-claude plugin marketplace add YOUR-ORG/YOUR-REPO
+claude plugin marketplace add Nectari-Software-Inc/AIPlugins
 claude plugin install nectari-analytics@nectari
 ```
 
@@ -59,7 +57,7 @@ Publish the **contents of `.ai-plugins/`** at the root of the public repository,
 | `plugins/nectari-analytics/.claude-plugin/` | Claude Code registration, site URL prompt and HTTP MCP connection in `plugin.json`. |
 | `plugins/nectari-analytics/` | Both clients share the setup guide and artwork. Add future BI workflows once under `skills/<skill-name>/SKILL.md`. The current release queries data through the site's MCP tools. |
 
-Keep the marketplace name, plugin name and package path stable. Update the version in both plugin manifests together and tag the corresponding Git commit. To install a specific release, register the marketplace at the tag first. For example, use `codex plugin marketplace add YOUR-ORG/YOUR-REPO --ref vX.Y.Z` or `claude plugin marketplace add "YOUR-ORG/YOUR-REPO#vX.Y.Z"`, replacing `vX.Y.Z` with a published tag. Then install `nectari-analytics@nectari` from that marketplace.
+Keep the marketplace name, plugin name and package path stable. Update the version in both plugin manifests together and tag the corresponding Git commit. To install a specific release, register the marketplace at the tag first. For example, use `codex plugin marketplace add Nectari-Software-Inc/AIPlugins --ref vX.Y.Z` or `claude plugin marketplace add "Nectari-Software-Inc/AIPlugins#vX.Y.Z"`, replacing `vX.Y.Z` with a published tag. Then install `nectari-analytics@nectari` from that marketplace.
 
 The tagged plugin folder is also the source for future directory submissions. When preparing an OpenAI directory release, a portable root `plugin.json` can be assembled in the submission package from the Codex manifest alongside any required connection declaration. The shared skills and Git install ID can stay in place.
 
@@ -67,11 +65,11 @@ The tagged plugin folder is also the source for future directory submissions. Wh
 
 Installation tested with Codex CLI 0.166.0 and Claude Code 2.1.337. The oldest supported Nectari release with MCP is pending confirmation.
 
-Replace these placeholders with the approved public destinations before sharing the repository with customers. Link to the repository from the official Nectari site so customers can verify the publisher.
+Replace the remaining placeholders with the approved public destinations before sharing the repository with customers. Link to the repository from the official Nectari site so customers can verify the publisher.
 
-| Resource | Placeholder |
+| Resource | Destination |
 | --- | --- |
-| Public GitHub repository | `YOUR-ORG/YOUR-REPO` |
+| Public GitHub repository | [Nectari-Software-Inc/AIPlugins](https://github.com/Nectari-Software-Inc/AIPlugins) |
 | Official Nectari plugin page | `NECTARI_PLUGIN_PAGE_URL` |
 | Customer support | `NECTARI_SUPPORT_URL` |
 | Privacy notice | `NECTARI_PRIVACY_URL` |
