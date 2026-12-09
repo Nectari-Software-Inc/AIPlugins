@@ -1,0 +1,29 @@
+{
+  "name": "nectari",
+  "interface": {
+    "displayName": "Nectari"
+  },
+  "plugins": [
+    {
+      "name": "nectari-analytics",
+      "description": "Explore data models and answer business questions using the Nectari data you have permission to read.",
+      "source": {
+        "source": "local",
+        "path": "./plugins/nectari-analytics"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "keywords": [
+        "nectari",
+        "analytics",
+        "business-intelligence",
+        "reporting",
+        "data-models",
+        "erp"
+      ],
+      "category": "Data & Analytics"
+    }
+  ]
+}

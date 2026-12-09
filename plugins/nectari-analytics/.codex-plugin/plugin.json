@@ -1,0 +1,25 @@
+{
+  "name": "nectari-analytics",
+  "version": "0.1.0",
+  "description": "Explore data models and answer business questions using the Nectari data you have permission to read.",
+  "author": {
+    "name": "Nectari"
+  },
+  "skills": ["./skills/", "./.codex-plugin/skills/"],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./.codex-plugin/skills/setup/SKILL.md"
+    }
+  },
+  "interface": {
+    "displayName": "Nectari Analytics",
+    "shortDescription": "Ask about your Nectari data",
+    "longDescription": "Find data models and summarize business measures from your Nectari site. Queries use your existing read permissions.",
+    "developerName": "Nectari",
+    "category": "Data & Analytics",
+    "capabilities": ["Read"],
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png",
+    "defaultPrompt": "List the Nectari environments I can access."
+  }
+}

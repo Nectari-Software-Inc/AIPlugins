@@ -1,0 +1,24 @@
+{
+  "name": "nectari-analytics",
+  "displayName": "Nectari Analytics",
+  "version": "0.1.0",
+  "description": "Explore data models and answer business questions using the Nectari data you have permission to read.",
+  "author": {
+    "name": "Nectari"
+  },
+  "icon": "./assets/icon.png",
+  "userConfig": {
+    "site_url": {
+      "type": "string",
+      "title": "Nectari site URL",
+      "description": "Enter your Nectari Central Point URL, for example https://your-central-point.nectari.com. Localhost and local IP addresses are unsupported for this setup. Keep any application path and omit the final slash. The plugin adds /mcp.",
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "nectari": {
+      "type": "http",
+      "url": "${user_config.site_url}/mcp"
+    }
+  }
+}

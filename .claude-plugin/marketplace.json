@@ -1,0 +1,23 @@
+{
+  "name": "nectari",
+  "description": "Business intelligence plugins from Nectari.",
+  "owner": {
+    "name": "Nectari"
+  },
+  "plugins": [
+    {
+      "name": "nectari-analytics",
+      "source": "./plugins/nectari-analytics",
+      "description": "Explore data models and answer business questions using the Nectari data you have permission to read.",
+      "category": "analytics",
+      "tags": [
+        "nectari",
+        "analytics",
+        "business-intelligence",
+        "reporting",
+        "data-models",
+        "erp"
+      ]
+    }
+  ]
+}
