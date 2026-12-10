@@ -11,7 +11,7 @@ After installing `nectari-analytics@nectari`, have your Nectari Central Point UR
 ## Codex
 
 1. In Codex Desktop, select **Set up Nectari Analytics** on the post-install screen. If you closed it or installed from the CLI, open a new Codex chat and ask **“Connect Nectari Analytics to my site.”**
-2. When setup asks for your Nectari application URL, paste the address. Complete sign-in and consent in your browser. Setup checks which environments your account can access.
+2. Paste your Central Point address or its full MCP URL when asked. When Codex opens sign-in, approve read access in your browser. Setup checks which environments your account can access.
 3. Codex saves the connection under the user-level server name `nectari`. To reconnect or switch sites, ask the same setup question. Setup reuses your saved site and asks for confirmation before replacing it with a different one.
 
 ### Manual setup in PowerShell
@@ -25,7 +25,11 @@ if ('nectari' -in $servers.name) {
     codex mcp get nectari
 } else {
     $nectariSite = Read-Host 'Nectari Central Point URL (for example https://your-central-point.nectari.com)'
-    codex mcp add nectari --url "$($nectariSite.Trim().TrimEnd('/'))/mcp"
+    $nectariEndpoint = $nectariSite.Trim().TrimEnd('/')
+    if (-not $nectariEndpoint.EndsWith('/mcp', [StringComparison]::Ordinal)) {
+        $nectariEndpoint += '/mcp'
+    }
+    codex mcp add nectari --url $nectariEndpoint
 }
 ```
 

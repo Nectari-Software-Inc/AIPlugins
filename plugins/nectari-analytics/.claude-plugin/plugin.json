@@ -1,7 +1,7 @@
 {
   "name": "nectari-analytics",
   "displayName": "Nectari Analytics",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Explore data models and answer business questions using the Nectari data you have permission to read.",
   "author": {
     "name": "Nectari"
