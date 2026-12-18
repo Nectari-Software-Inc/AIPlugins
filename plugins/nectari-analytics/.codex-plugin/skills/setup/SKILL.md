@@ -1,30 +1,29 @@
 ---
 name: setup
-description: Set up or reconnect the user's Nectari MCP server in Codex and verify the connection.
+description: Connect Nectari Analytics, check access, switch Central Points or sign in again when access expires, tools are missing or sign-in is blocked.
 ---
 
 # Connect to Nectari
 
-Keep the conversation to the address, browser sign-in, and result. Run the setup steps quietly. Leave command output and technical diagnostics out of the analyst's messages.
+Use this chat’s connection controls. For how-to questions, explain without taking action.
 
-Use the active user's Codex runtime and profile throughout. When the host supplies `CODEX_APP_RUNTIME_CLI_PATH`, invoke that executable as a literal path (PowerShell: `& $env:CODEX_APP_RUNTIME_CLI_PATH`; POSIX shell: `"$CODEX_APP_RUNTIME_CLI_PATH"`). Otherwise use `codex` if available on PATH. In Desktop, if neither is available, use the built-in MCP server controls through an available app-control tool: look up the named connection, add it as Streamable HTTP if missing, and use Authenticate when required. The same destination, consent and verification checks below apply. If the host exposes neither route, report which setup capability is unavailable. Honor the user's existing Codex home and settings. In a sandbox with a separate account or profile, use the host's approval mechanism for the user-context lookup as well as for registration and login. A missing entry in the sandbox cannot establish that the user's connection is missing.
+## Connect and verify
 
-1. **Get the site.** Check `codex mcp get nectari --json` in that profile. Reuse the saved HTTP endpoint on reconnect, or use the URL the analyst already supplied. If you need an address, ask only “What’s your Nectari Central Point URL? For example, https://your-central-point.nectari.com”. Accept a Central Point base URL or its complete HTTPS MCP URL. Keep the host, port and application path, trim the trailing slash, and append `/mcp` only if the path does not already end in that segment. If the analyst supplies localhost, a local IP address, or a dashboard or sign-in link, ask for their HTTPS Central Point base URL instead.
-2. **Save the connection.** Reuse a matching entry. If the lookup failed for any reason other than a missing entry, stop before writing. If the name already points elsewhere, show the two destinations and confirm before switching. Register a missing or confirmed replacement entry with `codex mcp add nectari --url <endpoint>`, passing the endpoint as one literal argument. When saving requires permission, use Codex’s built-in approval for this one command. Name the site and the effect in the request, for example “Allow Codex to save <site> as your Nectari connection for future chats?” If approval is denied, stop before sign-in.
-3. **Sign in.** For a saved site, try the verification below first if the intended tool is loaded. If it is unavailable, inspect only the matching `nectari` entry from `codex mcp list --json` in the same profile. A read tool reporting that authentication is required, or an enabled matching entry with `auth_status` of `not_logged_in`, calls for browser login. If registration already started login, continue that same process. Otherwise run `codex mcp login nectari --scopes mcp:read` with access to the user's browser and network. Keep the command session alive while the analyst signs in. When Codex emits the authorization URL or signals that the browser flow started, say “Continue in your browser to sign in to Nectari and approve read access.” Offer the emitted link while that login is pending if the browser did not open. If login exits before that point, report the failure at its actual stage. Credentials and consent belong in the browser.
-4. **Verify before confirming.** After login completes, discover the tools on the saved `nectari` connection. If this session still has the pre-login inventory or points to the previous site, use the host’s MCP reload action when available and wait for startup of `nectari` to finish. On the Codex app-server API this is `config/mcpServer/reload` followed by `mcpServerStatus/list` for `serverName: "nectari"` in the current thread. If startup fails, report that failure. Once the intended site is loaded, call `nectari_list_environments` with no arguments through that connection using the analyst’s normal settings. A successful call is the confirmation. For example, if it returns Production, say “You’re connected to Nectari with read access to **Production**.” For an empty result, say “You’re connected to Nectari. No environments are visible to your account.” A saved URL or a completed browser login alone leaves verification pending.
+1. **Reuse the intended connection.** Check access first unless the analyst requests sign-in or Nectari requires it. Skip setup if access works.
+2. **For a new site or confirmed switch**, use the HTTPS Central Point URL. Ask only if missing. Preserve the host, port and application path. Trim trailing slashes and append `/mcp` only if missing. Register `nectari` using Streamable HTTP.
+3. **Sign in once** when required or requested. Continue any sign-in started during setup. Ask the analyst to review read access (`mcp:read`) in the official sign-in flow.
+4. **Verify access** after setup or sign-in. For each check, call `nectari_list_environments` without arguments. Report the names on success. An empty list confirms connection with no visible environments. Resume the original request when possible.
 
-## When a step fails
+## If access fails
 
-Stop at the failed step. Give the observed problem in plain language and **one** next action. Keep server registration inside setup. Never hand the analyst a command, direct them to MCP settings, or suggest changing permissions to finish a blocked registration. If the analyst declines approval, respect that choice and simply confirm that setup stopped.
+- Report network, certificate or permission errors and stop, even if sign-in appears necessary.
+- Missing tools or unknown status alone cannot establish expiry. Refresh tools once if possible. If still uncertain, ask before setup or sign-in unless already requested.
+- If only this chat is blocked from starting sign-in, explain why and suggest a permitted sign-in option. If none exists, refer the analyst to their workspace administrator.
+- If verification fails after sign-in, report that access remains unconfirmed. Do not restart sign-in.
 
-| What happened | What to tell the analyst |
-| --- | --- |
-| Codex policy denied permission to save this site | “Codex blocked this chat from saving your Nectari connection, so sign-in couldn’t start. Please share this message with Nectari support.” |
-| Saving failed for another reason | State the reported reason briefly and ask the analyst to share the message with Nectari support. |
-| The endpoint returned a missing page or a regular website | “I couldn’t find the Nectari MCP service at that address. Please confirm with Nectari support that MCP is enabled for your Central Point.” |
-| Codex reported a certificate error | “Setup is incomplete because Codex couldn’t verify the site’s certificate. Please share your Central Point address with Nectari support.” |
-| Codex fails to retrieve OAuth metadata before it produces a sign-in link | “Your Nectari address is saved. Codex could not retrieve the sign-in information from that address, so the browser sign-in did not start.” Give the reported cause when available. For support, include the endpoint and time of the failure. |
-| The intended tool is unavailable in this chat after successful authentication or a site switch to an authenticated connection | “Your connection is saved. Open a new Codex chat and ask ‘Which Nectari environments can I access?’ to verify it.” |
+## Safety
 
-For a canceled sign-in, let the analyst resume setup when ready. For other errors, choose one action appropriate to the observed failure. Never change, bypass, or ask the analyst to change certificate or trust settings, even temporarily to verify. Avoid alternate OAuth clients, helper scripts, or repeated login attempts to work around a failure.
+- Ask for a clean site URL if given a local address, sign-in or dashboard link, embedded credentials, query or fragment.
+- Show both sites and confirm before switching. Verify the new site and application path before any Nectari call. Stop if uncertain.
+- Never request credentials, tokens, codes or callback URLs. Never expose secrets or use signed-in browser tabs to access data.
+- Stop if the analyst cancels or declines. Never bypass policy or security checks, reset a saved connection or retry a blocked action.

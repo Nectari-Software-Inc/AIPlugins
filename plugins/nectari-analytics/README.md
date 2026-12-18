@@ -11,8 +11,20 @@ After installing `nectari-analytics@nectari`, have your Nectari Central Point UR
 ## Codex
 
 1. In Codex Desktop, select **Set up Nectari Analytics** on the post-install screen. If you closed it or installed from the CLI, open a new Codex chat and ask **“Connect Nectari Analytics to my site.”**
-2. Paste your Central Point address or its full MCP URL when asked. When Codex opens sign-in, approve read access in your browser. Setup checks which environments your account can access.
+2. Paste your Central Point address or its full MCP URL when asked. Complete sign-in and consent in your browser. Setup checks which environments your account can access.
 3. Codex saves the connection under the user-level server name `nectari`. To reconnect or switch sites, ask the same setup question. Setup reuses your saved site and asks for confirmation before replacing it with a different one.
+
+### Reconnect a saved site
+
+Ask **“Reconnect Nectari Analytics.”** If Codex reports an unknown sign-in status, it couldn't verify access. You can keep the saved address.
+
+If Codex blocks the chat from starting sign-in, open **Settings → MCP servers → nectari** and select **Authenticate** if available. If the button is missing and your organization allows manual sign-in, use the Codex CLI in a terminal under the same user and Codex profile as the app.
+
+1. Run `codex mcp get nectari` and confirm the saved URL matches your site.
+2. Run `codex mcp login nectari --scopes mcp:read` and keep the terminal open while you approve read access in your browser.
+3. [Check the connection](#check-the-connection) in Codex.
+
+If sign-in is restricted or neither option is available, share the site address, time of failure and a short error description with support. Omit sign-in links and credentials.
 
 ### Manual setup in PowerShell
 
@@ -33,7 +45,7 @@ if ('nectari' -in $servers.name) {
 }
 ```
 
-If the saved address is correct, complete browser sign-in when prompted or run `codex mcp login nectari --scopes mcp:read`. If the address belongs to another site, use the guided setup to switch.
+Complete browser sign-in when prompted. If no prompt appears, [reconnect the saved site](#reconnect-a-saved-site). If the address belongs to another site, use the guided setup to switch.
 
 ### Disconnect from Codex
 
